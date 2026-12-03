@@ -1,0 +1,480 @@
+
+/* ==========================================
+   RESTAURANTE DO OTTO
+   Paleta: Branco, Preto e Marrom
+========================================== */
+
+:root {
+    --preto: #241C18;
+    --marrom-escuro: #5B3928;
+    --marrom: #795039;
+    --caramelo: #A47450;
+    --bege: #EBD9C8;
+    --branco: #FFFFFF;
+    --fundo: #FAF8F5;
+}
+
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fundo);
+    color: var(--preto);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--preto);
+}
+
+main {
+    flex: 1;
+}
+
+.texto-apresentacao {
+    max-width: 800px;
+}
+
+/* ==========================================
+   MENU DE NAVEGAÇÃO
+========================================== */
+
+.navbar {
+    background-color: var(--preto) !important;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--bege) !important;
+}
+
+.navbar-brand:hover {
+    color: var(--branco) !important;
+}
+
+.navbar .nav-link {
+    color: var(--branco);
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.navbar .nav-link:focus {
+    color: var(--bege) !important;
+}
+
+/* Menu dropdown */
+
+.dropdown-menu {
+    background-color: var(--branco);
+    border: 1px solid var(--bege);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+}
+
+.dropdown-item {
+    color: var(--preto);
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--bege);
+    color: var(--marrom-escuro);
+}
+
+.dropdown-divider {
+    border-color: var(--bege);
+}
+
+/* ==========================================
+   BANNER PRINCIPAL
+========================================== */
+
+.hero {
+    background:
+        linear-gradient(
+            rgba(36, 28, 24, 0.78),
+            rgba(36, 28, 24, 0.78)
+        ),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400')
+        center/cover no-repeat;
+
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    color: var(--bege) !important;
+}
+
+.hero p {
+    color: var(--branco);
+}
+
+/* ==========================================
+   PERSONALIZAÇÃO DAS CORES DO BOOTSTRAP
+========================================== */
+
+/* Substitui o amarelo por bege */
+
+.bg-warning {
+    background-color: var(--bege) !important;
+}
+
+/* Textos em marrom */
+
+.text-warning {
+    color: var(--marrom) !important;
+}
+
+/* Texto claro da marca na navbar */
+
+.navbar .text-warning {
+    color: var(--bege) !important;
+}
+
+/* Bordas em caramelo */
+
+.border-warning {
+    border-color: var(--caramelo) !important;
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.btn {
+    border-radius: 6px;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Botão principal marrom */
+
+.btn-warning {
+    background-color: var(--marrom-escuro);
+    border-color: var(--marrom-escuro);
+    color: var(--branco);
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active {
+    background-color: var(--marrom) !important;
+    border-color: var(--marrom) !important;
+    color: var(--branco) !important;
+}
+
+/* Botão escuro */
+
+.btn-dark {
+    background-color: var(--preto);
+    border-color: var(--preto);
+    color: var(--branco);
+}
+
+.btn-dark:hover {
+    background-color: var(--marrom-escuro);
+    border-color: var(--marrom-escuro);
+    color: var(--branco);
+}
+
+/* Botão com contorno escuro */
+
+.btn-outline-dark {
+    border-color: var(--marrom-escuro);
+    color: var(--marrom-escuro);
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+    background-color: var(--marrom-escuro);
+    border-color: var(--marrom-escuro);
+    color: var(--branco);
+}
+
+/* Botão com contorno claro */
+
+.btn-outline-light:hover {
+    background-color: var(--bege);
+    border-color: var(--bege);
+    color: var(--preto);
+}
+
+/* ==========================================
+   BOTÕES DE FILTRO DO CARDÁPIO
+========================================== */
+
+/* Botão selecionado */
+
+.btn-warning.active,
+.btn-warning.active:hover,
+.btn-outline-dark.active {
+    background-color: var(--marrom-escuro) !important;
+    border-color: var(--marrom-escuro) !important;
+    color: var(--branco) !important;
+}
+
+/* Efeito ao passar o mouse */
+
+.btn-warning:hover,
+.btn-outline-dark:hover {
+    background-color: var(--marrom) !important;
+    border-color: var(--marrom) !important;
+    color: var(--branco) !important;
+}
+
+/* Destaque de acessibilidade */
+
+.btn:focus-visible {
+    outline: 2px solid var(--caramelo);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card {
+    background-color: var(--branco);
+    border: 1px solid #E8E0D8;
+    border-radius: 10px;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(36, 28, 24, 0.12);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: var(--marrom-escuro);
+}
+
+.card-text {
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CARDÁPIO
+========================================== */
+
+.menu-section {
+    scroll-margin-top: 100px;
+}
+
+.menu-section h2 {
+    color: var(--marrom-escuro);
+}
+
+/* Preços dos pratos */
+
+.badge.bg-warning {
+    background-color: var(--bege) !important;
+    color: var(--marrom-escuro) !important;
+}
+
+/* Organização dos preços */
+
+.badge {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+/* ==========================================
+   FORMULÁRIO DE RESERVAS
+========================================== */
+
+.form-control,
+.form-select {
+    border: 1px solid #D7C7B9;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background-color: var(--branco);
+    color: var(--preto);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--caramelo);
+    box-shadow: 0 0 0 0.25rem rgba(164, 116, 80, 0.20);
+}
+
+.form-label {
+    color: var(--marrom-escuro);
+    font-weight: 600;
+}
+
+.form-control::placeholder {
+    color: #81756C;
+}
+
+/* Campos inválidos */
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #B45345;
+}
+
+.invalid-feedback {
+    color: #A33C30;
+}
+
+/* Mensagem de confirmação */
+
+.alert-success {
+    background-color: var(--bege);
+    border-color: var(--caramelo);
+    color: var(--marrom-escuro);
+    border-radius: 8px;
+}
+
+/* ==========================================
+   SEÇÕES
+========================================== */
+
+/* Fundo secundário */
+
+.bg-light {
+    background-color: #F3ECE5 !important;
+}
+
+/* Seções com fundo bege */
+
+.bg-warning h1,
+.bg-warning h2,
+.bg-warning h3,
+.bg-warning p {
+    color: var(--preto);
+}
+
+/* Exceção para botões e preços */
+
+.btn.bg-warning,
+.badge.bg-warning {
+    color: var(--marrom-escuro) !important;
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+footer {
+    margin-top: auto;
+    background-color: var(--preto) !important;
+    color: var(--branco);
+}
+
+footer p {
+    color: var(--branco);
+}
+
+footer a {
+    color: var(--bege);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+/* Tablets */
+
+@media (max-width: 991px) {
+
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+
+    .hero {
+        padding: 80px 20px;
+    }
+
+}
+
+/* Celulares */
+
+@media (max-width: 767px) {
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.15rem;
+    }
+
+    .card-img-top {
+        height: 180px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .menu-section {
+        scroll-margin-top: 90px;
+    }
+
+}
+
+/* Celulares pequenos */
+
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .btn-lg {
+        font-size: 1rem;
+    }
+
+}
+
+/* Respeita a preferência por menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card,
+    .btn,
+    .nav-link,
+    .dropdown-item {
+        transition: none;
+    }
+
+}

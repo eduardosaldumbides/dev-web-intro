@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurante do Otto | Nosso Cardápio</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+
+<body>
+
+    <!-- Menu de navegação -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{{ url_for('inicio') }}">
+                Restaurante do Otto
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- Início -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('inicio') }}">
+                            Início
+                        </a>
+                    </li>
+
+                    <!-- Sobre Nós -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('sobre') }}">
+                            Sobre Nós
+                        </a>
+                    </li>
+
+                    <!-- Dropdown do Cardápio -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false"
+                           aria-current="page">
+                            Cardápio
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#entradas">
+                                    Entradas
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#pratos">
+                                    Pratos Principais
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#sobremesas">
+                                    Sobremesas
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}">
+                                    Cardápio Completo
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <!-- Reservas -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('reservas') }}">
+                            Reservas
+                        </a>
+                    </li>
+
+                    <!-- Trabalhe Conosco -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('trabalhe_conosco') }}">
+                            Trabalhe Conosco
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cabeçalho -->
+    <header class="bg-warning text-dark text-center py-5">
+        <div class="container">
+
+            <h1 class="fw-bold">
+                Nosso Cardápio
+            </h1>
+
+            <p class="lead mb-0">
+                Receitas tradicionais, ingredientes selecionados,
+                qualidade em cada detalhe e muito sabor em cada prato.
+            </p>
+
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="container my-5">
+
+        <!-- Filtros do cardápio -->
+        <div class="text-center mb-5">
+
+            <h2 class="h4 fw-bold mb-3">
+                O que você gostaria de apreciar?
+            </h2>
+
+            <div class="d-flex justify-content-center flex-wrap gap-2"
+                 id="filtrosCardapio">
+
+                <button class="btn btn-warning active"
+                        type="button"
+                        data-filtro="todos"
+                        aria-pressed="true">
+                    Todos
+                </button>
+
+                <button class="btn btn-outline-dark"
+                        type="button"
+                        data-filtro="entradas"
+                        aria-pressed="false">
+                    Entradas
+                </button>
+
+                <button class="btn btn-outline-dark"
+                        type="button"
+                        data-filtro="pratos"
+                        aria-pressed="false">
+                    Pratos Principais
+                </button>
+
+                <button class="btn btn-outline-dark"
+                        type="button"
+                        data-filtro="sobremesas"
+                        aria-pressed="false">
+                    Sobremesas
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Categorias do cardápio -->
+        {% set categorias = [
+            ('entradas', 'Entradas'),
+            ('pratos', 'Pratos Principais'),
+            ('sobremesas', 'Sobremesas')
+        ] %}
+
+        <!-- Percorre as categorias -->
+        {% for codigo, titulo in categorias %}
+
+        <section id="{{ codigo }}"
+                 class="menu-section mb-5"
+                 data-categoria="{{ codigo }}">
+
+            <h2 class="fw-bold border-bottom border-warning pb-3 mb-4">
+                {{ titulo }}
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- Busca os pratos da categoria no banco -->
+                {% for prato in pratos %}
+
+                    {% if prato.categoria == codigo %}
+
+                    <div class="col-12 col-md-6">
+                        <div class="card h-100 shadow-sm">
+
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+
+                                    <!-- Nome do prato -->
+                                    <h5 class="card-title fw-bold">
+                                        {{ prato.nome }}
+                                    </h5>
+
+                                    <!-- Preço do prato -->
+                                    <span class="badge bg-warning text-dark fs-6">
+                                        R$ {{ "%.2f"|format(prato.preco)|replace('.', ',') }}
+                                    </span>
+
+                                </div>
+
+                                <!-- Descrição do prato -->
+                                <p class="card-text text-secondary mt-2">
+                                    {{ prato.descricao }}
+                                </p>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endfor %}
+
+        <!-- Chamada para reservas -->
+        <div class="text-center bg-light rounded p-4 mt-5">
+
+            <h3 class="fw-bold">
+                Já sabe o que vai pedir?
+            </h3>
+
+            <p>
+                Faça sua reserva e venha aproveitar esses sabores com a gente.
+            </p>
+
+            <a href="{{ url_for('reservas') }}"
+               class="btn btn-warning fw-bold">
+                Reservar uma Mesa
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+
+            <p class="mb-1 fw-bold">
+                Otto, o paulistinha
+            </p>
+
+            <p class="mb-0 small">
+                &copy; 2026 Restaurante do Otto.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personalizado -->
+    <script src="{{ url_for('static', filename='validacao.js') }}"></script>
+
+</body>
+</html>

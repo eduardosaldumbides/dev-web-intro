@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante do Otto | Sobre Nós</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+
+    <!-- Menu de navegação -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{{ url_for('inicio') }}">
+                Restaurante do Otto
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- Início -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('inicio') }}">
+                            Início
+                        </a>
+                    </li>
+
+                    <!-- Sobre Nós -->
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           aria-current="page"
+                           href="{{ url_for('sobre') }}">
+                            Sobre Nós
+                        </a>
+                    </li>
+
+                    <!-- Cardápio -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Cardápio
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#entradas">
+                                    Entradas
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#pratos">
+                                    Pratos Principais
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#sobremesas">
+                                    Sobremesas
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}">
+                                    Cardápio Completo
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Reservas -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('reservas') }}">
+                            Reservas
+                        </a>
+                    </li>
+
+                    <!-- Trabalhe Conosco -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('trabalhe_conosco') }}">
+                            Trabalhe Conosco
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cabeçalho -->
+    <header class="bg-warning py-5 text-center">
+        <div class="container">
+            <h1 class="fw-bold">Como Tudo Começou</h1>
+
+            <p class="lead mb-0">
+                Mais do que servir boas refeições,
+                gostamos de criar momentos inesquecíveis.
+            </p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Nossa história -->
+        <section class="container my-5">
+            <div class="row align-items-center g-5">
+
+                <!-- Imagem -->
+                <div class="col-12 col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800"
+                         class="img-fluid rounded shadow"
+                         alt="Chef preparando uma refeição">
+                </div>
+
+                <!-- Texto -->
+                <div class="col-12 col-lg-6">
+
+                    <h2 class="fw-bold mb-4">
+                        Nossa paixão pela cozinha
+                    </h2>
+
+                    <p class="lead">
+                        Desde 1997, o Restaurante do Otto reúne tradição,
+                        sabor, qualidade e aquele carinho que transforma
+                        qualquer refeição em um momento especial.
+                    </p>
+
+                    <p>
+                        Nossa história começou com uma ideia simples:
+                        criar um lugar onde as pessoas pudessem comer bem,
+                        se sentir em casa e aproveitar a companhia
+                        de quem gostam.
+                    </p>
+
+                    <p>
+                        Inspirados por receitas que atravessaram gerações,
+                        combinamos os sabores da cozinha tradicional
+                        com pequenos toques de criatividade.
+                    </p>
+
+                    <p>
+                        Sob os cuidados do chef Eduardo Saldumbides,
+                        nossa equipe prepara cada prato com atenção
+                        aos detalhes e respeito aos ingredientes.
+                    </p>
+
+                    <p class="fw-semibold">
+                        Porque, para nós, cozinhar também é uma forma de acolher.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Valores -->
+        <section class="bg-light py-5">
+            <div class="container">
+
+                <h2 class="text-center fw-bold mb-4">
+                    O que Valorizamos
+                </h2>
+
+                <div class="row g-4">
+
+                    <!-- Tradição -->
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+
+                                <h4 class="fw-bold text-warning">
+                                    Tradição
+                                </h4>
+
+                                <p class="mb-0">
+                                    Preservamos receitas e sabores
+                                    que fazem parte da nossa história.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Qualidade -->
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+
+                                <h4 class="fw-bold text-warning">
+                                    Qualidade
+                                </h4>
+
+                                <p class="mb-0">
+                                    Trabalhamos com ingredientes selecionados
+                                    e muito cuidado em cada preparo.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Acolhimento -->
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+
+                                <h4 class="fw-bold text-warning">
+                                    Acolhimento
+                                </h4>
+
+                                <p class="mb-0">
+                                    Queremos que cada pessoa se sinta
+                                    bem-vinda, como em um encontro
+                                    entre amigos.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Convite -->
+        <section class="container text-center my-5">
+
+            <h2 class="fw-bold mb-3">
+                Venha Fazer Parte da Nossa História!
+            </h2>
+
+            <p class="lead">
+                Nossa mesa está sempre pronta para receber
+                novas histórias.
+            </p>
+
+            <a href="{{ url_for('reservas') }}"
+               class="btn btn-warning btn-lg fw-bold">
+                Fazer uma Reserva
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+
+            <p class="mb-1 fw-bold">
+                Otto, o paulistinha
+            </p>
+
+            <p class="mb-0 small">
+                &copy; 2026 Restaurante do Otto.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personalizado -->
+    <script src="{{ url_for('static', filename='validacao.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça o Restaurante do Otto, um lugar onde a boa comida e os bons momentos se encontram.">
+    <title>Restaurante do Otto | Início</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+
+    <!-- Menu de navegação -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{{ url_for('inicio') }}">
+                Restaurante do Otto
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- Início -->
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           aria-current="page"
+                           href="{{ url_for('inicio') }}">
+                            Início
+                        </a>
+                    </li>
+
+                    <!-- Sobre Nós -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('sobre') }}">
+                            Sobre Nós
+                        </a>
+                    </li>
+
+                    <!-- Cardápio -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Cardápio
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#entradas">
+                                    Entradas
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#pratos">
+                                    Pratos Principais
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}#sobremesas">
+                                    Sobremesas
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="{{ url_for('cardapio') }}">
+                                    Cardápio Completo
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Reservas -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('reservas') }}">
+                            Reservas
+                        </a>
+                    </li>
+
+                    <!-- Trabalhe Conosco -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('trabalhe_conosco') }}">
+                            Trabalhe Conosco
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner principal -->
+    <header class="hero text-white text-center">
+        <div class="container py-5">
+
+            <h1 class="display-3 fw-bold text-warning">
+                Restaurante do Otto
+            </h1>
+
+            <p class="lead fs-4 mt-3">
+                Boa comida, boas histórias e momentos para compartilhar.
+            </p>
+
+            <p class="mb-4">
+                Sabores tradicionais preparados com carinho,
+                em um ambiente feito para receber você.
+            </p>
+
+            <a href="{{ url_for('cardapio') }}"
+               class="btn btn-warning btn-lg fw-bold me-2 mb-2">
+                Ver Cardápio
+            </a>
+
+            <a href="{{ url_for('reservas') }}"
+               class="btn btn-outline-light btn-lg mb-2">
+                Reservar Mesa
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Apresentação -->
+    <section class="container my-5 text-center">
+
+        <h2 class="fw-bold mb-3">
+            Seja Bem-vindo!
+        </h2>
+
+        <p class="lead text-secondary mx-auto texto-apresentacao">
+            No Restaurante do Otto, acreditamos que uma boa refeição
+            vai muito além do prato. É sobre reunir pessoas,
+            compartilhar histórias e aproveitar cada momento.
+        </p>
+
+    </section>
+
+    <!-- Diferenciais do restaurante -->
+    <section class="container my-5">
+
+        <h2 class="text-center fw-bold mb-4">
+            O que torna nossa cozinha especial?
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- Ingredientes -->
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"
+                         class="card-img-top"
+                         alt="Ambiente gastronômico do restaurante">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title fw-bold">
+                            Ingredientes Frescos
+                        </h5>
+
+                        <p class="card-text">
+                            Escolhemos nossos ingredientes com cuidado
+                            para oferecer pratos saborosos e cheios de qualidade.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vinhos -->
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600"
+                         class="card-img-top"
+                         alt="Taças de vinho">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title fw-bold">
+                            Vinhos Selecionados
+                        </h5>
+
+                        <p class="card-text">
+                            Uma seleção de vinhos pensada para acompanhar
+                            nossas receitas e deixar sua experiência ainda melhor.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ambiente -->
+            <div class="col-12 col-md-4">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600"
+                         class="card-img-top"
+                         alt="Interior de um restaurante acolhedor">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title fw-bold">
+                            Ambiente Acolhedor
+                        </h5>
+
+                        <p class="card-text">
+                            Um espaço agradável para encontros em família,
+                            comemorações ou simplesmente uma boa conversa.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Convite para reservas -->
+    <section class="bg-warning py-5 text-center">
+        <div class="container">
+
+            <h2 class="fw-bold mb-3">
+                Temos um lugar te esperando!
+            </h2>
+
+            <p class="fs-5">
+                Que tal transformar sua próxima refeição
+                em um momento especial?
+            </p>
+
+            <a href="{{ url_for('reservas') }}"
+               class="btn btn-dark btn-lg mt-2">
+                Fazer uma Reserva
+            </a>
+
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+
+            <p class="mb-1 fw-bold">
+                Otto, o paulistinha
+            </p>
+
+            <p class="mb-0 small">
+                &copy; 2026 Restaurante do Otto.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript personalizado -->
+    <script src="{{ url_for('static', filename='validacao.js') }}"></script>
+
+</body>
+</html>
